@@ -1,11 +1,11 @@
 {
-  "title": "Immobili in Vendita",
+  "title": "Immobili in vendita",
   "action": "Dettagli",
   "messages": {
     "error": "Non è stato possibile caricare gli annunci, riprova più tardi."
   },
   "more": {
-    "label": "Vedi Tutti",
+    "label": "Vedi tutti",
     "link": "https://agenziavalcalepio.it"
   },
   "pagination": {
