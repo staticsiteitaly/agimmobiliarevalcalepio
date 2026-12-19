@@ -12,8 +12,8 @@ exclude:
   - "Gemfile"
   - "Gemfile.lock"
   - "gulpfile.js"
-  - "package-lock.json"
   - "package.json"
+  - "package-lock.json"
   - "README.md"
   - "reload.json"
 
