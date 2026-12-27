@@ -23,8 +23,8 @@
         </div>
       </div>
     </nav>
-    {%- endif -%}
-    {%- if site.data.navigation and page.navbar.variant == 'theme' -%}
+  {%- endif -%}
+  {%- if site.data.navigation and page.navbar.variant == 'theme' -%}
     {%- assign menu_key = page.navbar.menu | default: 'main' -%}
     {%- assign nav_items = site.data.navigation.menu[menu_key].items -%}
     <div class="site-mobile-menu site-navbar-target">
@@ -45,51 +45,51 @@
             <ul class="js-clone-nav d-none d-lg-inline-block text-start site-menu float-end">
             {%- for item in nav_items -%}
               {%- unless item.target == 'section' -%}
-              {%- assign lhref = item.href -%}{%- assign ltarget = '' -%}{%- assign lclass = '' -%}
-              {%- if item.target == 'internal' -%}{%- assign lhref = item.href | relative_url -%}{%- if page.url contains item.href -%}{%- assign lclass = 'active' -%}{%- endif -%}
-              {%- elsif item.target == 'external' -%}{%- assign ltarget = ' target="_blank" rel="noopener"' -%}
-              {%- endif -%}
-              {%- if item.items %}
+                {%- assign lhref = item.href -%}{%- assign ltarget = '' -%}{%- assign lclass = '' -%}
+                {%- if item.target == 'internal' -%}{%- assign lhref = item.href | relative_url -%}{%- if page.url contains item.href -%}{%- assign lclass = 'active' -%}{%- endif -%}
+                {%- elsif item.target == 'external' -%}{%- assign ltarget = ' target="_blank" rel="noopener"' -%}
+                {%- endif -%}
+                {%- if item.items %}
               <li class="{{ lclass | prepend: ' ' | prepend: 'has-children' | strip }}">
                 <a href="{{ lhref }}"{{ ltarget }}>{{ item.label }}</a>
                 <ul class="dropdown">
                 {%- for child in item.items -%}
                   {%- unless child.target == 'section' -%}
-                  {%- assign lhref = child.href -%}{%- assign ltarget = '' -%}{%- assign lclass = '' -%}
-                  {%- if child.target == 'internal' -%}{%- assign lhref = child.href | relative_url -%}{%- if page.url contains child.href -%}{%- assign lclass = 'active' -%}{%- endif -%}
-                  {%- elsif child.target == 'external' -%}{%- assign ltarget = ' target="_blank" rel="noopener"' -%}
-                  {%- endif -%}
-                  {%- if child.items %}
+                    {%- assign lhref = child.href -%}{%- assign ltarget = '' -%}{%- assign lclass = '' -%}
+                    {%- if child.target == 'internal' -%}{%- assign lhref = child.href | relative_url -%}{%- if page.url contains child.href -%}{%- assign lclass = 'active' -%}{%- endif -%}
+                    {%- elsif child.target == 'external' -%}{%- assign ltarget = ' target="_blank" rel="noopener"' -%}
+                    {%- endif -%}
+                    {%- if child.items %}
                   <li class="{{ lclass | prepend: ' ' | prepend: 'has-children' | strip }}">
                     <a href="{{ lhref }}"{{ ltarget }}>{{ child.label }}</a>
                     <ul class="dropdown">
                     {%- for grandchild in child.items -%}
                       {%- unless grandchild.target == 'section' -%}
-                      {%- assign lhref = grandchild.href -%}{%- assign ltarget = '' -%}{%- assign lclass = '' -%}
-                      {%- if grandchild.target == 'internal' -%}{%- assign lhref = grandchild.href | relative_url -%}{%- if page.url contains grandchild.href -%}{%- assign lclass = 'active' -%}{%- endif -%}
-                      {%- elsif grandchild.target == 'external' -%}{%- assign ltarget = ' target="_blank" rel="noopener"' -%}
-                      {%- endif %}
-                      <li{%- if lclass != '' -%} class="{{ lclass }}"{%- endif -%}>
+                        {%- assign lhref = grandchild.href -%}{%- assign ltarget = '' -%}{%- assign lclass = '' -%}
+                        {%- if grandchild.target == 'internal' -%}{%- assign lhref = grandchild.href | relative_url -%}{%- if page.url contains grandchild.href -%}{%- assign lclass = 'active' -%}{%- endif -%}
+                        {%- elsif grandchild.target == 'external' -%}{%- assign ltarget = ' target="_blank" rel="noopener"' -%}
+                        {%- endif %}
+                      <li{%- if lclass != '' %} class="{{ lclass }}"{%- endif -%}>
                         <a href="{{ lhref }}"{{ ltarget }}>{{ grandchild.label }}</a>
                       </li>
                       {%- endunless %}
                     {%- endfor %}
                     </ul>
                   </li>
-                  {%- else %}
-                  <li{%- if lclass != '' -%} class="{{ lclass }}"{%- endif -%}>
+                    {%- else %}
+                  <li{%- if lclass != '' %} class="{{ lclass }}"{%- endif -%}>
                     <a href="{{ lhref }}"{{ ltarget }}>{{ child.label }}</a>
                   </li>
-                  {%- endif -%}
+                    {%- endif -%}
                   {%- endunless -%}
                 {%- endfor %}
                 </ul>
               </li>
-              {%- else %}
-              <li{%- if lclass != '' -%} class="{{ lclass }}"{%- endif -%}>
+                {%- else %}
+              <li{%- if lclass != '' %} class="{{ lclass }}"{%- endif -%}>
                 <a href="{{ lhref }}"{{ ltarget }}>{{ item.label }}</a>
               </li>
-              {%- endif -%}
+                {%- endif -%}
               {%- endunless -%}
             {%- endfor %}
             </ul>

@@ -39,7 +39,7 @@ The following workflow runs automatically:
 
    Triggers on push to `master` and manually. Two external services also trigger it through the GitHub API: the Apify scraper when the listings change, and a scheduled job on cron-job.org that runs every year on 1 January at midnight (Europe/Rome) so the copyright year in the footer is refreshed. Both authenticate with the same fine-grained access token, named `AVC-WORKFLOW-DISPATCH` in GitHub. The token is stored in both external services (Apify and cron-job.org) and expires periodically: when it is renewed, it must be updated in both.
 
-   Before building the site it downloads the ready-made listings from Apify and writes them to `_data/properties-api.json`, which Jekyll uses at build time to render the listings page, with property images served through wsrv.nl. After the Jekyll build, it copies `_assets/` into `_site/assets/` and `public/` into the root of `_site/`.
+   Before building the site it downloads the ready-made listings from Apify and writes them to `_data/properties-api.json`, which Jekyll uses at build time to render the listings section, with property images served through wsrv.nl. After the Jekyll build, it copies `_assets/` into `_site/assets/` and `public/` into the root of `_site/`.
 
    If the data is incomplete, the build stops with an error and nothing is deployed, so the live site is left untouched.
 

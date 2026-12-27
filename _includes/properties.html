@@ -21,7 +21,7 @@
               {%- for property in properties_body %}
                 {%- if property.url and property.title and property.imageSource and property.city %}
                 <div class="property-item">
-                  <a class="img" href="{{ property.url }}" target="_blank">
+                  <a class="img" href="{{ property.url | replace: 'https://www.', 'https://' }}" target="_blank">
                     {%- if jekyll.environment == 'production' %}
                     <img class="img-fluid" src="{{ property.imageSource | url_encode | prepend: 'https://wsrv.nl/?url=' | append: '&w=600&h=600&fit=cover&output=jpg&q=85' | escape }}" alt="{{ property.title | escape }}">
                     {%- else %}
